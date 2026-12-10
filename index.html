@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heera's Bank</title>
+
+    <style>
+
+        /* Part 1 - Typography */
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f2f3f7;
+        }
+
+
+        /* Part 2 - Text transform */
+
+        #app-title {
+            text-transform: uppercase;
+            font-size: 28px;
+           color: dimgray;
+        }
+
+
+        /* Part 3 - Underline on labels */
+
+        #balance-label,
+        #amount-label {
+            text-decoration: underline;
+            color: darkgreen;
+        }
+
+
+        /* Part 4 - Box shadow on app card */
+
+        #app {
+            background-color: white;
+            width: 400px;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+            margin: 40px auto;
+        }
+
+
+        /* Part 5 - Box shadow on buttons */
+
+        .action {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .credit {
+            background-color: green;
+        }
+
+        .debit {
+            background-color: red;
+        }
+
+        #button-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        #amount {
+            padding: 8px;
+            margin-top: 8px;
+        }
+
+
+        /* Part 6 - Line-through on note */
+
+        #note {
+            text-decoration: underline;
+            font-size: 12px;
+            color: grey;
+        }
+        #balance{
+            color: black;
+            text-decoration: dotted;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Main Application -->
+
+    <div id="app">
+
+        <h1 id="app-title">Heera's bank</h1>
+
+
+        <!-- Balance Section -->
+
+        <div id="balance-box">
+
+            <p id="balance-label">Available balance</p>
+
+            <h2 id="balance">tk0.00</h2>
+
+        </div>
+
+
+        <!-- Amount Input Section -->
+
+        <div id="entry-box">
+
+            <label id="amount-label" for="amount">
+                Enter amount
+            </label>
+
+            <br>
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Enter amount"
+                min="0.01"
+                step="0.01"
+            >
+
+        </div>
+        <br>
+
+
+        <!-- Buttons -->
+
+        
+        <div id="button-box">
+
+            <button class="action credit" id="credit-btn">
+                Credit
+            </button>
+
+
+            <button class="action debit" id="debit-btn">
+                Debit
+            </button>
+
+        </div>
+
+
+        <!-- Note -->
+
+        <p id="note">Terms and conditions apply</p>
+
+    </div>
+
+
+    <script>
+
+        // Part 3 - JavaScript functionality
+
+
+        // Initial balance
+
+        let balance = 0;
+
+
+        // Selecting HTML elements
+
+        const balanceDisplay = document.getElementById("balance");
+
+        const amountInput = document.getElementById("amount");
+
+        const creditButton = document.getElementById("credit-btn");
+
+        const debitButton = document.getElementById("debit-btn");
+
+
+        // Function to update balance
+
+        function updateBalance() {
+
+            balanceDisplay.textContent = "tk" + balance.toFixed(2);
+
+        }
+
+
+        // Credit button
+
+        creditButton.addEventListener("click", function() {
+
+            const amount = Number(amountInput.value);
+
+            if (amountInput.value.trim() === "" ||
+                !Number.isFinite(amount) ||
+                amount <= 0) {
+
+                alert("Please enter a valid amount.");
+
+                return;
+
+            }
+
+            balance += amount;
+
+            updateBalance();
+
+            amountInput.value = "";
+
+            alert("Money added successfully!");
+
+        });
+
+
+        // Debit button
+
+        debitButton.addEventListener("click", function() {
+
+            const amount = Number(amountInput.value);
+
+            if (amountInput.value.trim() === "" ||
+                !Number.isFinite(amount) ||
+                amount <= 0) {
+
+                alert("Please enter a valid amount.");
+
+                return;
+
+            }
+
+
+            if (amount > balance) {
+
+                alert("Insufficient balance!");
+
+                return;
+
+            }
+
+
+            balance -= amount;
+
+            updateBalance();
+
+            amountInput.value = "";
+
+            alert("Money withdrawn successfully!");
+
+        });
+
+    </script>
+
+</body>
+
+</html>
